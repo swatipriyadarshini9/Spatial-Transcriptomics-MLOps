@@ -54,6 +54,16 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+*.pkl
+*.joblib
+*.onnx
+
+# =====================
+# ML / model artifacts
+# =====================
+models/
+mlruns/
+.artifacts/
 
 # =====================
 # Streamlit Cache

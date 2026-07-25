@@ -1,0 +1,15 @@
+.git
+
+raw_data/
+seurat_objects/
+results/
+exports/
+logs/
+models/
+
+*.rds
+*.h5
+*.h5ad
+*.zip
+*.tar.gz
+

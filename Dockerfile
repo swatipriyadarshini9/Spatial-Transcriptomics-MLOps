@@ -1,35 +1,17 @@
-FROM rocker/r-ver:4.6.0
-
-RUN apt-get update && apt-get install -y \
-    python3 \
-    python3-pip \
-    libcurl4-openssl-dev \
-    libssl-dev \
-    libxml2-dev
-
-COPY requirements.txt /tmp/
-
-RUN pip3 install -r /tmp/requirements.txt
-
-RUN R -e "install.packages(c( \
-'Seurat', \
-'ggplot2', \
-'dplyr', \
-'future' \
-))"
-
-RUN R -e "install.packages('BiocManager')"
-
-RUN R -e "BiocManager::install(c( \
-'scran', \
-'scuttle', \
-'SingleR', \
-'glmGamPoi' \
-), ask=FALSE, update=FALSE)"
+FROM python:3.11-slim
 
 WORKDIR /app
 
-COPY . .
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
 
-CMD ["bash","run_sct.sh"]
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
 
+COPY pipeline ./pipeline
+COPY tests ./tests
+COPY workflow.nf ./workflow.nf
+
+EXPOSE 8000
+
+CMD ["python", "-m", "uvicorn", "pipeline.api:app", "--host", "0.0.0.0", "--port", "8000"]
