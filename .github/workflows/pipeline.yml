@@ -4,22 +4,28 @@ on:
   push:
     branches:
       - main
+  pull_request:
 
 jobs:
   run-analysis:
-
     runs-on: ubuntu-latest
 
     steps:
-
       - uses: actions/checkout@v4
 
-      - uses: r-lib/actions/setup-r@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-      - name: Install packages
+      - name: Install dependencies
         run: |
-          Rscript -e "install.packages(c('Seurat','ggplot2'))"
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
-      - name: Run QC
+      - name: Run tests
         run: |
-          Rscript scripts/04_filter_cells.R
+          pytest -q
+
+      - name: Train pipeline model
+        run: |
+          python -m pipeline.train_pipeline data/example.csv models
