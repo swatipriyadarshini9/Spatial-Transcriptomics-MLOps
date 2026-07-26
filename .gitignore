@@ -9,7 +9,8 @@
 # Raw Data
 # =====================
 raw_data/
-data/
+data/*
+!data/example.csv
 *.fastq
 *.fastq.gz
 *.fq.gz

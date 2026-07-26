@@ -1,0 +1,5 @@
+gene_a,gene_b,label
+1.0,10.0,control
+2.0,20.0,control
+3.0,30.0,case
+4.0,40.0,case
