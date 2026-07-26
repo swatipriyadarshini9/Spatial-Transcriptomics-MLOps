@@ -64,6 +64,7 @@ venv/
 # =====================
 models/
 mlruns/
+mlflow.db
 .artifacts/
 
 # =====================
