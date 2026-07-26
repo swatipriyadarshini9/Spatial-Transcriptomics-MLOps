@@ -29,4 +29,4 @@ jobs:
 
       - name: Train pipeline model
         run: |
-          python -m pipeline.train_pipeline data/example.csv models
+          python -m pipeline.train_pipeline $GITHUB_WORKSPACE/data/example.csv $GITHUB_WORKSPACE/models
